@@ -1,0 +1,6 @@
+.sign-in-page,
+.sign-up-page {
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 50px;
+}
