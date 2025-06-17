@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit"
+
 import { appApi } from "../api/api"
 import { authSlice } from "./slices/auth.slice";
 

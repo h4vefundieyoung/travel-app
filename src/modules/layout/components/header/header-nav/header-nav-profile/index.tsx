@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { routes } from '~/app/types/enums';
-
 import userSvg from '~/assets/images/user.svg';
-
 import './index.css';
 
 const HeaderNavProfile = () => {

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 import { routes } from "~/app/types/enums"
-
 import './index.css'
 
 const HeaderLogo = () => {
