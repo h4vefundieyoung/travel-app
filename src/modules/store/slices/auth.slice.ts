@@ -7,9 +7,11 @@ type AuthState = {
   user: UserDto | null;
 };
 
+const initialState = { user: null, token: null } as AuthState;
+
 const authSlice = createSlice({
   name: 'auth',
-  initialState: { user: null, token: null } as AuthState,
+  initialState,
   reducers: {
     setCredentials: (
       state,
@@ -20,9 +22,10 @@ const authSlice = createSlice({
       state.user = user;
       state.token = token;
     },
+    removeCredentials: () => ({ user: null, token: null })
   },
 })
 
-const { setCredentials } = authSlice.actions
+const { setCredentials, removeCredentials } = authSlice.actions
 
-export { authSlice, setCredentials }
+export { authSlice, setCredentials, removeCredentials }

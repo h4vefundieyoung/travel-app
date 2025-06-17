@@ -1,4 +1,4 @@
-import { type AppStore } from "~/app/store";
+import { type AppStore } from "~/modules/store";
 
 type AppRootState = ReturnType<AppStore["getState"]>;
 type AppDispatch = AppStore["dispatch"];

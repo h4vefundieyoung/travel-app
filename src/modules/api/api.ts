@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import { type AppRootState } from "../types";
+import { type AppRootState } from "~/app/types";
 
 const appApi = createApi({
   baseQuery: fetchBaseQuery({
@@ -19,7 +19,7 @@ const appApi = createApi({
   }),
   reducerPath: "api",
   tagTypes: ["Trip", "Booking"],
-  endpoints: () => ({}),
+  endpoints: () => ({})
 });
 
 export { appApi };

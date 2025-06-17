@@ -1,7 +1,8 @@
 import { Route, Routes, Navigate } from "react-router-dom";
 
-import { routes } from "../types/enums";
+import { routes } from "~/app/types/enums";
 import { SignUpPage, SignInPage } from "~/pages";
+
 
 const { ROOT, SIGN_IN, SIGN_UP } = routes;
 

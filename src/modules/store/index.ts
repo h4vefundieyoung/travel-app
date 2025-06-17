@@ -8,7 +8,7 @@ const store = configureStore({
     [appApi.reducerPath]: appApi.reducer 
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(appApi.middleware)
+    getDefaultMiddleware().concat(appApi.middleware),
 });
 
 type AppStore = typeof store;

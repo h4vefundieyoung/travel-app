@@ -9,13 +9,13 @@ interface UserSignUpRequestDto extends Pick<UserDto, "fullName" | "email"> {
   password: string;
 }
 
-type UserSignUpResponseDto = {
+type UserSignInResponseDto = {
   token: string;
   user: UserDto;
 };
 
 type UserSignInRequestDto = Pick<UserSignUpRequestDto, "email" | "password">
 
-type UserSignInResponseDto = UserSignUpResponseDto;
+type UserSignUpResponseDto = UserSignInResponseDto;
 
 export type { UserDto, UserSignUpRequestDto, UserSignInRequestDto, UserSignInResponseDto, UserSignUpResponseDto }

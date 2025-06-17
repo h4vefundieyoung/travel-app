@@ -1,3 +1,4 @@
+export { isUserAuth } from "./typeguards";
 export type { AppDispatch, AppRootState } from "./store";
 export type { 
   UserDto, 

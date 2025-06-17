@@ -1,14 +1,23 @@
 import { appApi } from "./api";
-import { endpoints, methods } from "../types/enums";
+import { endpoints, methods, storageKeys } from "~/app/types/enums";
 import { setCredentials } from "../store/slices/auth.slice";
-
+import { appStorage } from "../../modules/storage";
+import { type AppDispatch } from "~/app/types"
 import type {
   UserSignUpResponseDto,
   UserSignUpRequestDto,
   UserSignInResponseDto,
   UserSignInRequestDto,
   UserDto,
-} from "../types";
+} from "~/app/types";
+
+
+const saveCredentials = async (response: Promise<{data: UserSignInResponseDto | UserSignUpResponseDto}>, dispatch: AppDispatch) => {
+  const { data } = await response;
+  
+  dispatch(setCredentials(data));
+  appStorage.setItem(storageKeys.AUTH, JSON.stringify(data));
+}
 
 const authApi = appApi.injectEndpoints({
   endpoints: (build) => ({
@@ -19,8 +28,7 @@ const authApi = appApi.injectEndpoints({
         body
       }),
       onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
-        const { data } = await queryFulfilled;
-        dispatch(setCredentials(data));
+        saveCredentials(queryFulfilled, dispatch);
       }
     }),
     signIn: build.mutation<UserSignInResponseDto, UserSignInRequestDto>({
@@ -30,8 +38,7 @@ const authApi = appApi.injectEndpoints({
         body
       }),
       onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
-        const { data } = await queryFulfilled;
-        dispatch(setCredentials(data));
+        saveCredentials(queryFulfilled, dispatch);
       }
     }),
     getCurrentUser: build.query<UserDto, void>({
@@ -42,4 +49,6 @@ const authApi = appApi.injectEndpoints({
   })
 });
 
-export const { useSignUpMutation, useSignInMutation, useGetCurrentUserQuery } = authApi;
+const { useSignUpMutation, useSignInMutation, useGetCurrentUserQuery } = authApi;
+
+export { useGetCurrentUserQuery, useSignInMutation, useSignUpMutation, authApi }
