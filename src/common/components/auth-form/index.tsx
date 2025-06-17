@@ -1,7 +1,7 @@
 import { Link, type LinkProps } from "react-router-dom";
 import { type FormHTMLAttributes, type PropsWithChildren } from "react";
 
-import { AppButton } from "~/common/components";
+import { AppButton, AppLoader } from "~/common/components";
 import "./index.css";
 
 interface AuthFormProps extends PropsWithChildren<FormHTMLAttributes<HTMLFormElement>> {
@@ -11,12 +11,15 @@ interface AuthFormProps extends PropsWithChildren<FormHTMLAttributes<HTMLFormEle
       caption: string;
       linkProps: LinkProps & { "data-test-id": string };
       linkCaption: string;
+      loading: boolean;
 };
 
 const AuthForm = (props: AuthFormProps) => {
-      const { children, title, className, submitTestId, submitButtonText, caption, linkProps, linkCaption, ...formProps } = props;
+      const { children, title, className, submitTestId, submitButtonText, caption, linkProps, linkCaption, loading, ...formProps } = props;
       const formClasses = className ? className.concat(" app-form") : "app-form";
       const linkClassName = linkProps.className ? linkProps.className.concat(" app-form-link") : linkProps.className;
+
+      const submitButtonState = loading ? <AppLoader /> : submitButtonText;
 
       return (
             <>
@@ -24,7 +27,7 @@ const AuthForm = (props: AuthFormProps) => {
                         <h2 className="app-form__title">{title}</h2>
                         {children}
                         <AppButton data-test-id={submitTestId} type="submit">
-                              {submitButtonText}
+                              {submitButtonState}
                         </AppButton>
                   </form>
                   <span>

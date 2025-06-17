@@ -1,20 +1,34 @@
-import { useCallback, type FormEvent } from "react";
+import { useCallback, type FormEvent, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { AppInput, AuthForm } from "~/common/components";
 import { routes } from "~/app/types/enums";
+import { useSignInMutation } from "~/common/hooks";
 
 const SignInForm = () => {
   const navigate = useNavigate();
+  const [signIn, requestStatus] = useSignInMutation();
+  const [{ email, password }, setFormState] = useState({ email: "", password: "" });
 
-  const onSubmit = useCallback((e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    await signIn({ email, password });
     navigate(routes.ROOT);
-  }, [navigate]);
+  };
+
+
+  const changeHandler = useCallback(({ target: { name, value } }: ChangeEvent<HTMLFormElement>) => {
+    setFormState((state) => {
+      return { ...state, [name]: value }
+    });
+  }, [setFormState]);
+  
 
   return (
     <AuthForm
       onSubmit={onSubmit}
+      onChange={changeHandler}
+      loading={requestStatus.isLoading}
       className="sign-in-form"
       submitTestId="auth-submit"
       title="Sign In"
@@ -27,8 +41,9 @@ const SignInForm = () => {
         className: "sign-in-form__link",
       }}
     >
-      <AppInput required heading="Email" data-test-id="auth-email" name="email" type="email" />
+      <AppInput required heading="Email" data-test-id="auth-email" name="email" type="email" defaultValue={email} />
       <AppInput
+        defaultValue={password}
         required
         minLength={3}
         maxLength={20}

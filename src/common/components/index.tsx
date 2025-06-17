@@ -4,5 +4,6 @@ export { AppInput } from "./input";
 export { AppSelect } from "./select";
 export { AppModal } from "./modal";
 export { AuthForm } from "./auth-form";
+export { AppLoader } from "./loader";
 export { TripInfo } from "./trip-info";
 export { TripPrice } from "./trip-price";

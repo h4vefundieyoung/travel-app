@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 import { routes } from "~/app/types/enums";
 import { TripInfo, TripPrice } from "~/common/components";
-import { type Trip } from "~/app/types/data";
+import { type Trip } from "~/app/types/api/dto";
 import "./index.css";
 
 type TripCardProps = Omit<Trip, "description" | "createdAt">;

@@ -1,5 +1,7 @@
+import "./index.css";
+
 const AppLoader = () => {
-  return <></>
+  return <div className="loader"></div>
 };
 
 export { AppLoader }
