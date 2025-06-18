@@ -1,7 +1,7 @@
-import { type Trip } from "~/app/types";
+import { type TripDto } from "~/app/types";
 import "./index.css";
 
-interface TripPriceProps extends Pick<Trip, "price"> {
+interface TripPriceProps extends Pick<TripDto, "price"> {
   priceDataTest?: string;
 }
 

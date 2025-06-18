@@ -1,7 +1,7 @@
-import { type Trip } from "~/app/types";
+import { type TripDto } from "~/app/types";
 import "./index.css";
 
-interface TripInfoProps extends Pick<Trip, "title" | "duration" | "level"> {
+interface TripInfoProps extends Pick<TripDto, "title" | "duration" | "level"> {
   dataTestTitle?: string;
   dataTestDuration?: string;
   dataTestLevel?: string;
