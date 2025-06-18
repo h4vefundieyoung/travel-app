@@ -2,6 +2,7 @@ import { useCallback } from "react";
 
 import { useGetBookingsQuery, useDeleteBookingMutation } from "~/modules/api/bookings.api";
 import { BookingCard } from "./components";
+import { AppLoader } from "~/common/components";
 import "./index.css";
 
 const BookingsList = () => {
@@ -17,7 +18,7 @@ const BookingsList = () => {
   .map((bookingData) => <BookingCard key={bookingData.id} {...bookingData} onRemove={onCardRemove} />)
 
   return (
-    isLoading  ? <div>loading</div> : 
+    isLoading  ? <AppLoader /> : 
     <ul className="bookings__list">
       {cards}
     </ul>

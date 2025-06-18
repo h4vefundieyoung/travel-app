@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 
-import { AppPage, AppButton, AppModal, TripInfo, TripPrice } from "~/common/components";
+import { AppPage, AppButton, AppModal, TripInfo, TripPrice, AppLoader } from "~/common/components";
 import { BookingForm } from "./components/booking-form";
 import { useGetTripQuery } from "~/modules/api/trips.api";
 import "./index.css";
@@ -17,7 +17,7 @@ const TripPage = () => {
   return (
       <AppPage className="trip-page">
         {
-          isLoading ? <div>loading</div> : trip &&
+          isLoading ? <AppLoader /> : trip &&
             <>
               <div className="trip">
                 <img
