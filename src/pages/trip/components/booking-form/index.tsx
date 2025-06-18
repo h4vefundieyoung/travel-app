@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { AppInput, AppButton, TripInfo } from "~/common/components";
 import { routes } from "~/app/types/enums";
 import { usePostBookingMutation } from "~/modules/api/bookings.api";
-import { formatDate } from "~/helpers";
+import { formatDate, fireSucessToast } from "~/helpers";
 import { type TripDto } from "~/app/types";
 import "./index.css";
 
@@ -38,7 +38,7 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
     });
   }, [setFormState]);
 
-  const onSubmit = useCallback(async (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const booking = {
@@ -47,7 +47,9 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
       date: new Date(date).toISOString()
     }
 
-    postBooking(booking);
+    postBooking(booking).unwrap().then(() => {
+      fireSucessToast("Booking was successfully added");
+    });
     navigate(routes.BOOKING);
   }, [date, guests, navigate, id, postBooking]);
 

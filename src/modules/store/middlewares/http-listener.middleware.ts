@@ -1,4 +1,3 @@
-import { toast } from "react-toastify";
 import {
   isRejectedWithValue,
   createListenerMiddleware,
@@ -10,6 +9,7 @@ import { removeCredentials } from "../slices/auth.slice";
 import { httpStatus } from "~/app/types/enums";
 import { storageKeys } from "~/app/types/enums";
 import { appStorage } from "~/modules/storage";
+import { fireErrorToast } from "~/helpers";
 import type { AppStoreExtraArgs } from "..";
 
 
@@ -34,7 +34,7 @@ typedStartListening({
 
       const toastErrorMessage = payload.data.message || "Something went really wrong";
       
-      toast(toastErrorMessage, { type: "error", position: "bottom-left", hideProgressBar: true });
+      fireErrorToast(toastErrorMessage);
     }
   },
 });
