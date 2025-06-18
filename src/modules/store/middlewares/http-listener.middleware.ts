@@ -25,7 +25,7 @@ typedStartListening({
   matcher: isRejectedWithValue,
   effect: async (action, { dispatch, extra: { appStorage } }) => {
     const { payload } = action;
-
+    
     if(isRejectedRequestPayload(payload)) {
       if (payload.status === httpStatus.UNAUTHORIZED) {
         dispatch(removeCredentials());

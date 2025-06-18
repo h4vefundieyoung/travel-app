@@ -15,7 +15,7 @@ const AppStateRehydrator = () => {
   
   useEffect(() => {
     const rehydration = appStorage.getItem(storageKeys.AUTH);
-    
+
     const cleanStoreAuth = () => {
       dispatch(removeCredentials())
       navigate(routes.SIGN_IN);
@@ -46,7 +46,7 @@ const AppStateRehydrator = () => {
     } else {
       navigate(routes.SIGN_IN);
     }
-  }, [dispatch, navigate]);
+  }, []);
 
   return null
 }

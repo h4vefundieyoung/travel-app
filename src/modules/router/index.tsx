@@ -1,20 +1,20 @@
 import { Route, Routes, Navigate } from "react-router-dom";
 
 import { routes } from "~/app/types/enums";
-import { SignUpPage, SignInPage, MainPage } from "~/pages";
-import { ProtectedRoute } from "./components/protected-route/protected-route";
+import { SignUpPage, SignInPage, MainPage, TripPage } from "~/pages";
+import { AuthRoute } from "./components/protected-routes/auth-route";
 
-const { ROOT, SIGN_IN, SIGN_UP } = routes;
+const { ROOT, SIGN_IN, SIGN_UP, TRIP } = routes;
 
 const AppRouter = () => {
   return (
       <Routes>
-        <Route element={<ProtectedRoute shouldBeAuthorized={true} />}>
+        <Route element={<AuthRoute shouldBeAuthorized={true} />}>
           <Route path={ROOT} element={<MainPage />} />
           {/* <Route path={BOOKING} element={<BookingsPage />} /> */}
-          {/* <Route path={TRIP.concat("/:id")} element={<TripPage />} /> */}
+          <Route path={TRIP.concat("/:id")} element={<TripPage />} />
         </Route>
-        <Route element={<ProtectedRoute />}>
+        <Route element={<AuthRoute />}>
           <Route path={SIGN_IN} element={<SignInPage />} />
           <Route path={SIGN_UP} element={<SignUpPage />} />
         </Route>

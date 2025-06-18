@@ -1,27 +1,27 @@
 import { useState, useCallback } from "react";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { AppPage, AppButton, AppModal, TripInfo, TripPrice } from "~/common/components";
 import { BookingForm } from "./components/booking-form";
-import { routes } from "~/app/types/enums";
-import trips from "~/assets/data/trips.json";
+import { useGetTripQuery } from "~/modules/api/trip.api";
 import "./index.css";
 
 const TripPage = () => {
   const [modalState, setModalState] = useState(false);
   const { id } = useParams();
-
-  const trip = trips.find(({ id: _id }) => id === _id);
+  const { data: trip, isLoading } = useGetTripQuery(id || "");
 
   const closeModal = useCallback(() => setModalState(false), [setModalState]);
   const openModal = useCallback(() => setModalState(true), [setModalState]);
 
   return (
-    trip ? <AppPage className="trip-page">
+    isLoading ? 
+    <div>loading</div> : 
+    trip && <AppPage className="trip-page">
       <div className="trip">
         <img
           data-test-id="trip-details-image"
-          src={trip.image}
+          src={trip.image || ""}
           className="trip__img"
           alt="trip photo"
         />
@@ -46,8 +46,7 @@ const TripPage = () => {
       <AppModal isOpen={modalState}>
         <BookingForm {...trip} closeModal={closeModal} />
       </AppModal>
-    </AppPage> :
-    <Navigate to={routes.ROOT} />
+    </AppPage>
   )
 }
 

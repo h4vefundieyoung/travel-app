@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 
 import { routes } from "~/app/types/enums";
 import { TripInfo, TripPrice } from "~/common/components";
-import { type Trip } from "~/app/types/api/dto";
+import { type TripDto } from "~/app/types/api/dto";
 import "./index.css";
 
-type TripCardProps = Omit<Trip, "description" | "createdAt">;
+type TripCardProps = Omit<TripDto, "description" | "createdAt">;
 
 const TripCard = ({ id, title, level, duration, price, image }: TripCardProps) => {
   return (

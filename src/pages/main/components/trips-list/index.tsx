@@ -1,9 +1,9 @@
 import { TripCard } from "./components/trip-card";
-import { type Trip } from "~/app/types";
+import { type TripDto } from "~/app/types";
 import "./index.css";
 
 interface TripsListProps {
-  tripsData: Trip[];
+  tripsData: TripDto[];
 }
 
 const TripsList = ({ tripsData }: TripsListProps) => {

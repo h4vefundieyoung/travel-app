@@ -8,10 +8,15 @@ const tripApi = appApi.injectEndpoints({
       query: () => ({
         url: endpoints.TRIPS
       })
-    })
+    }),
+    getTrip: build.query<TripDto, string>({
+      query: (id: string) => ({
+        url: endpoints.TRIPS.concat(`/${id}`)
+      })
+    }),
   })
 });
 
-const { useGetTripsQuery } = tripApi;
+const { useGetTripsQuery, useGetTripQuery } = tripApi;
 
-export { useGetTripsQuery, tripApi }
+export { useGetTripsQuery, useGetTripQuery, tripApi }

@@ -3,19 +3,17 @@ import { Outlet, Navigate } from "react-router-dom";
 import { useSelectUserAuth } from "~/common/hooks";
 import { routes } from "~/app/types/enums";
 
-interface ProtectedRouteProps {
-  shouldBeAuthorized?: boolean;
+interface AuthRouteProps {
+  shouldBeAuthorized?: true;
 }
 
-const { SIGN_IN, ROOT } = routes;
-
-const ProtectedRoute = ({ shouldBeAuthorized }: ProtectedRouteProps) => {
+const AuthRoute = ({ shouldBeAuthorized } : AuthRouteProps) => {
   const { token } = useSelectUserAuth();
   
-  const route = shouldBeAuthorized ? SIGN_IN : ROOT;
   const isValidState = token && shouldBeAuthorized || !token && !shouldBeAuthorized;
+  const route = shouldBeAuthorized ? routes.SIGN_IN : routes.ROOT;
   
   return isValidState ? <Outlet /> : <Navigate to={route} replace />
 }
 
-export { ProtectedRoute }
+export { AuthRoute }

@@ -2,13 +2,12 @@ import { useState, useCallback, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { AppInput, AppButton, TripInfo } from "~/common/components";
-import { addBooking } from "~/app/store";
 import { routes } from "~/app/types/enums";
 import { formatDate } from "~/helpers";
-import { type Trip } from "~/app/types";
+import { type TripDto } from "~/app/types";
 import "./index.css";
 
-interface BookingFormProps extends Omit<Trip, "description" | "image" | "createdAt"> {
+interface BookingFormProps extends Omit<TripDto, "description" | "image" | "createdAt"> {
   closeModal: () => void
 }
 
@@ -53,7 +52,7 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
       }
     }
 
-    addBooking(booking);
+    // addBooking(booking);
     navigate(routes.BOOKING);
   }, [date, duration, guests, price, id, title, totalPrice, navigate]);
 
