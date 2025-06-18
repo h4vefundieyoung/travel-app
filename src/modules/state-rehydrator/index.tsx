@@ -8,16 +8,20 @@ import { authApi } from "../api/auth.api";
 import { setCredentials, removeCredentials } from "../store/slices/auth.slice";
 import { isUserAuth } from "~/app/types";
 
+interface AppStateRehydatorProps {
+  onRehydrationDone: () => void;
+}
 
-const AppStateRehydrator = () => {
+const AppStateRehydrator = ({ onRehydrationDone }: AppStateRehydatorProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   
   useEffect(() => {
     const rehydration = appStorage.getItem(storageKeys.AUTH);
-
+    
     const cleanStoreAuth = () => {
-      dispatch(removeCredentials())
+      dispatch(removeCredentials());
+      onRehydrationDone();
       navigate(routes.SIGN_IN);
     };
 
@@ -31,7 +35,7 @@ const AppStateRehydrator = () => {
           .then(({ data }) => {
             if (data) {
               dispatch(setCredentials({...credentials, user: data }));
-              navigate(routes.ROOT);
+              onRehydrationDone();
             } else {
               cleanStoreAuth();
             }
@@ -45,6 +49,7 @@ const AppStateRehydrator = () => {
       }
     } else {
       navigate(routes.SIGN_IN);
+      onRehydrationDone()
     }
   }, []);
 
