@@ -38,7 +38,7 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
     });
   }, [setFormState]);
 
-  const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = useCallback(async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const booking = {
@@ -47,10 +47,9 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
       date: new Date(date).toISOString()
     }
 
-    postBooking(booking).unwrap().then(() => {
-      fireSucessToast("Booking was successfully added");
-    });
+    await postBooking(booking).unwrap();
     navigate(routes.BOOKING);
+    fireSucessToast("Booking was successfully added");
   }, [date, guests, navigate, id, postBooking]);
 
   return (

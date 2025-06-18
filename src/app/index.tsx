@@ -10,7 +10,7 @@ import { store } from '~/modules/store';
 import './styles/index.css';
 
 function App () {
-  const [rehydrated, setRehydrated] = useState  (false);
+  const [rehydrated, setRehydrated] = useState(false);
 
   const onRehydrated = () => setRehydrated(true);
     

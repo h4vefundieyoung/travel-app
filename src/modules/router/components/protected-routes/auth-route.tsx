@@ -8,9 +8,9 @@ interface AuthRouteProps {
 }
 
 const AuthRoute = ({ shouldBeAuthorized } : AuthRouteProps) => {
-  const { token } = useSelectUserAuth();
+  const { user } = useSelectUserAuth();
   
-  const isValidState = token && shouldBeAuthorized || !token && !shouldBeAuthorized;
+  const isValidState = user && shouldBeAuthorized || !user && !shouldBeAuthorized;
   const route = shouldBeAuthorized ? routes.SIGN_IN : routes.ROOT;
   
   return isValidState ? <Outlet /> : <Navigate to={route} replace />

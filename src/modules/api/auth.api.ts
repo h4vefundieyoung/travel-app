@@ -16,7 +16,7 @@ const saveCredentials = async (response: Promise<{data: UserSignInResponseDto | 
   const { data } = await response;
   
   dispatch(setCredentials(data));
-  appStorage.setItem(storageKeys.AUTH, JSON.stringify(data));
+  appStorage.setItem(storageKeys.AUTH, data.token);
 }
 
 const authApi = appApi.injectEndpoints({
