@@ -1,15 +1,19 @@
 import { useMemo, useState } from "react";
-import { AppPage } from "~/common/components";
 
+import { AppPage } from "~/common/components";
 import { TripsFilterBar, TripsList, type FilteringState } from "./components";
-import trips from "~/assets/data/trips.json";
+import { useGetTripsQuery } from "~/modules/api/trip.api";
 
 const MainPage = () => {
+  const { data: trips } = useGetTripsQuery();
+
   const [{ search: filterSearch, duration: filterDuration, level: filterLevel }, setFiltering] = useState<FilteringState>(
     { search: "", duration: "", level: "" }
   );
 
   const tripsData = useMemo(() => {
+    if(!trips) return []
+
     return trips.filter(({ title, level, duration }) => {
       if (filterSearch && !title.toLowerCase().startsWith(filterSearch)) {
         return false
@@ -36,7 +40,7 @@ const MainPage = () => {
 
       return true;
     });
-  }, [filterSearch, filterDuration, filterLevel]);
+  }, [filterSearch, filterDuration, filterLevel, trips]);
 
   return (
   <AppPage>

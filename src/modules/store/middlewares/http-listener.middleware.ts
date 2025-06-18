@@ -1,16 +1,17 @@
+import { toast } from "react-toastify";
 import {
-  isAsyncThunkAction,
+  isRejectedWithValue,
   createListenerMiddleware,
 } from "@reduxjs/toolkit";
-import { toast } from "react-toastify";
 
+import { isRejectedRequestPayload } from "~/app/types/typeguards";
+import type { AppRootState, AppDispatch } from "~/app/types";
 import { removeCredentials } from "../slices/auth.slice";
 import { httpStatus } from "~/app/types/enums";
-import { isRejectedRequestPayload } from "~/app/types/typeguards";
 import { storageKeys } from "~/app/types/enums";
-import type { AppStoreExtraArgs } from "..";
 import { appStorage } from "~/modules/storage";
-import type { AppRootState, AppDispatch } from "~/app/types";
+import type { AppStoreExtraArgs } from "..";
+
 
 
 const httpListenerMiddleware = createListenerMiddleware({ extra: { appStorage }});
@@ -21,7 +22,7 @@ const typedStartListening = httpListenerMiddleware.startListening.withTypes<
 >();
 
 typedStartListening({
-  matcher: isAsyncThunkAction,
+  matcher: isRejectedWithValue,
   effect: async (action, { dispatch, extra: { appStorage } }) => {
     const { payload } = action;
 

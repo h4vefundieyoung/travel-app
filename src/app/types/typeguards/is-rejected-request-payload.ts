@@ -1,4 +1,4 @@
-import { type RejectedRequestPayload } from "../http/rejected-request"
+import { type RejectedRequestPayload } from ".."
 
 const isRejectedRequestPayload = (payload: unknown): payload is RejectedRequestPayload => {
     return (
