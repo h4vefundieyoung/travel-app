@@ -14,7 +14,7 @@ const AppRouter = () => {
           {/* <Route path={BOOKING} element={<BookingsPage />} /> */}
           {/* <Route path={TRIP.concat("/:id")} element={<TripPage />} /> */}
         </Route>
-        <Route element={<ProtectedRoute shouldBeAuthorized={false} />}>
+        <Route element={<ProtectedRoute />}>
           <Route path={SIGN_IN} element={<SignInPage />} />
           <Route path={SIGN_UP} element={<SignUpPage />} />
         </Route>

@@ -27,15 +27,16 @@ const AppStateRehydrator = () => {
 
         if (isUserAuth(credentials)) {
           dispatch(setCredentials({ ...credentials, user: null }));
-          dispatch(authApi.endpoints.getCurrentUser.initiate()).then(({ data }) => {
+          dispatch(authApi.endpoints.getCurrentUser.initiate())
+          .then(({ data }) => {
             if (data) {
               dispatch(setCredentials({...credentials, user: data }));
               navigate(routes.ROOT);
+            } else {
+              cleanStoreAuth();
             }
           })
-          .catch(() => {
-            cleanStoreAuth();
-          })
+          .catch(cleanStoreAuth)
         } else {
           cleanStoreAuth();
         }

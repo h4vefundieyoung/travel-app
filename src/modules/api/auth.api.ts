@@ -2,8 +2,8 @@ import { appApi } from "./api";
 import { endpoints, methods, storageKeys } from "~/app/types/enums";
 import { setCredentials } from "../store/slices/auth.slice";
 import { appStorage } from "../../modules/storage";
-import { type AppDispatch } from "~/app/types"
 import type {
+  AppDispatch,
   UserSignUpResponseDto,
   UserSignUpRequestDto,
   UserSignInResponseDto,

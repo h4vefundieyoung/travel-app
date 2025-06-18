@@ -18,4 +18,6 @@ const appStorage = {
   }
 } 
 
-export { appStorage } 
+type AppStorage = typeof appStorage
+
+export { appStorage, type AppStorage } 
