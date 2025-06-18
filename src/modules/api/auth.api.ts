@@ -27,7 +27,7 @@ const authApi = appApi.injectEndpoints({
         method: methods.POST,
         body
       }),
-      onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
+      onQueryStarted: (_, { dispatch, queryFulfilled }) => {
         saveCredentials(queryFulfilled, dispatch);
       }
     }),
@@ -37,7 +37,7 @@ const authApi = appApi.injectEndpoints({
         method: methods.POST,
         body
       }),
-      onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
+      onQueryStarted: (_, { dispatch, queryFulfilled }) => {
         saveCredentials(queryFulfilled, dispatch);
       }
     }),

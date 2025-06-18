@@ -18,7 +18,7 @@ const appApi = createApi({
     },
   }),
   reducerPath: "api",
-  tagTypes: ["Booking"],
+  tagTypes: ["bookings"],
   endpoints: () => ({})
 });
 

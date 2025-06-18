@@ -8,5 +8,8 @@ export type {
   UserSignInResponseDto,
   UserSignUpResponseDto, 
   BookingDto, 
+  BookingDeleteRequestDto,
+  BookingPostRequestDto,
+  BookingPostResponseDto,
   TripDto 
 } from "./api/dto";

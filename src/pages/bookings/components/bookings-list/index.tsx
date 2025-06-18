@@ -1,22 +1,23 @@
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 
-import { getBookings, removeBooking } from "~/app/store"
+import { useGetBookingsQuery, useDeleteBookingMutation } from "~/modules/api/bookings.api";
 import { BookingCard } from "./components";
 import "./index.css";
 
 const BookingsList = () => {
-  const [bookings, setBookings] = useState(getBookings());
+  const { data, isLoading } = useGetBookingsQuery();
+  const [removeBooking] = useDeleteBookingMutation();
 
   const onCardRemove = useCallback((_id: string) => {
-    setBookings(bookings.filter(({ id }) => id !== _id));
     removeBooking(_id);
-  }, [setBookings, bookings]);
+  }, [removeBooking]);
 
-  const cards = bookings
+  const cards = data && data
   .sort(({ date }, { date: _date }) => Date.parse(date) - Date.parse(_date))
   .map((bookingData) => <BookingCard key={bookingData.id} {...bookingData} onRemove={onCardRemove} />)
 
   return (
+    isLoading  ? <div>loading</div> : 
     <ul className="bookings__list">
       {cards}
     </ul>

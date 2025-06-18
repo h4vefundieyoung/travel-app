@@ -11,4 +11,9 @@ interface BookingDto {
   trip: Pick<TripDto, "title" | "duration" | "price">
 }
 
-export type { BookingDto }
+type BookingPostRequestDto = Pick<BookingDto, "guests" | "tripId" | "date">
+type BookingPostResponseDto = BookingDto;
+
+type BookingDeleteRequestDto = string;
+
+export type { BookingDto, BookingPostRequestDto, BookingDeleteRequestDto, BookingPostResponseDto }

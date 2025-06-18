@@ -7,7 +7,7 @@ import { useSignInMutation } from "~/common/hooks";
 
 const SignInForm = () => {
   const navigate = useNavigate();
-  const [signIn, requestStatus] = useSignInMutation();
+  const [signIn ] = useSignInMutation();
   const [{ email, password }, setFormState] = useState({ email: "", password: "" });
 
   const onSubmit = async (e: FormEvent) => {
@@ -28,7 +28,6 @@ const SignInForm = () => {
     <AuthForm
       onSubmit={onSubmit}
       onChange={changeHandler}
-      loading={requestStatus.isLoading}
       className="sign-in-form"
       submitTestId="auth-submit"
       title="Sign In"

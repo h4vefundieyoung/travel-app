@@ -7,7 +7,7 @@ import { useSignUpMutation } from "~/common/hooks";
 
 const SignUpForm = () => {
   const navigate = useNavigate();
-  const [signUp, requestStatus] = useSignUpMutation();
+  const [signUp] = useSignUpMutation();
   const [{ fullName, email, password }, setFormState] = useState({ 
     email: "", 
     fullName: "", 
@@ -31,7 +31,6 @@ const SignUpForm = () => {
     <AuthForm
       onSubmit={onSubmit}
       onChange={changeHandler}
-      loading={requestStatus.isLoading}
       className="sign-up-form"
       submitTestId="auth-submit"
       title="Sign Up"

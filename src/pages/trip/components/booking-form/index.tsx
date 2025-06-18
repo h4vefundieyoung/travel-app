@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { AppInput, AppButton, TripInfo } from "~/common/components";
 import { routes } from "~/app/types/enums";
+import { usePostBookingMutation } from "~/modules/api/bookings.api";
 import { formatDate } from "~/helpers";
 import { type TripDto } from "~/app/types";
 import "./index.css";
@@ -19,6 +20,7 @@ const getMinDate = () => {
 }
 
 const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingFormProps) => {
+    const [postBooking] = usePostBookingMutation();
   const [{ guests, date }, setFormState] = useState({ date: "", guests: 1 });
   const navigate = useNavigate();
 
@@ -36,25 +38,18 @@ const BookingForm = ({ title, duration, level, price, id, closeModal }: BookingF
     });
   }, [setFormState]);
 
-  const onSubmit = useCallback((e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = useCallback(async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const booking = {
-      totalPrice,
       guests,
       tripId: id,
-      id: Date.now().toString(),
-      date: new Date(date).toISOString(),
-      trip: {
-        title,
-        duration,
-        price
-      }
+      date: new Date(date).toISOString()
     }
 
-    // addBooking(booking);
+    postBooking(booking);
     navigate(routes.BOOKING);
-  }, [date, duration, guests, price, id, title, totalPrice, navigate]);
+  }, [date, guests, navigate, id, postBooking]);
 
   return (
     <div data-test-id="book-trip-popup" className="book-trip-popup">

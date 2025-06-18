@@ -2,7 +2,7 @@ import { appApi } from "./api";
 import { endpoints } from "~/app/types/enums";
 import { type TripDto } from "~/app/types";
 
-const tripApi = appApi.injectEndpoints({
+const tripsApi = appApi.injectEndpoints({
   endpoints: (build) => ({
     getTrips: build.query<TripDto[], void>({
       query: () => ({
@@ -17,6 +17,6 @@ const tripApi = appApi.injectEndpoints({
   })
 });
 
-const { useGetTripsQuery, useGetTripQuery } = tripApi;
+const { useGetTripsQuery, useGetTripQuery } = tripsApi;
 
-export { useGetTripsQuery, useGetTripQuery, tripApi }
+export { useGetTripsQuery, useGetTripQuery, tripsApi }

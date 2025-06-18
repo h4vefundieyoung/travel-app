@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { AppPage } from "~/common/components";
 import { TripsFilterBar, TripsList, type FilteringState } from "./components";
-import { useGetTripsQuery } from "~/modules/api/trip.api";
+import { useGetTripsQuery } from "~/modules/api/trips.api";
 
 const MainPage = () => {
   const { data: trips } = useGetTripsQuery();

@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 
-import { type StoreBooking } from "~/app/store";
+import { type BookingDto } from "~/app/types";
 import { formatDate } from "~/helpers";
 import "./index.css";
 
-interface BookingCardProps extends StoreBooking {
+interface BookingCardProps extends BookingDto {
   onRemove: (id: string) => void 
 }
 
